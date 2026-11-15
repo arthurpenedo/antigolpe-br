@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - name: Testes (inclui paridade Python x JavaScript)
+        run: pytest -q
+      - name: Retreina do zero e confere o resultado no conjunto cego
+        run: |
+          antigolpe treinar > /dev/null
+          git diff --exit-code -- docs/regras.json
+          python -c "import json;r=json.load(open('relatorios/metricas.json'));c=r['cego']['combinado_alerta'];print('cego:',c);assert c['f1']>=0.85"
