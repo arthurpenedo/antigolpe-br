@@ -9,6 +9,8 @@
 
 👉 **Demo:** https://arthurpenedo.github.io/antigolpe-br/ (roda no seu navegador; a mensagem não sai do aparelho)
 
+<p align="center"><img src="docs/demo.png" width="480" alt="Demo do antigolpe-br detectando um golpe do falso parente"></p>
+
 Detector explicável de golpes em mensagens de WhatsApp, SMS e e-mail em português: falsa central do banco,
 falso parente com "número novo", falso boleto/Pix, vaga falsa de "curtir vídeos", taxa dos Correios, prêmio
 falso, link que imita banco e pedido de app de acesso remoto. Ele não dá só uma nota: **destaca os trechos que

@@ -183,6 +183,8 @@ footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
   }
   $("analisar").onclick = analisar;
   $("limpar").onclick = () => { $("texto").value = ""; $("resultado").style.display = "none"; $("texto").focus(); };
+  const inicial = new URLSearchParams(location.search).get("m");
+  if (inicial) { $("texto").value = inicial; analisar(); }
   $("texto").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) analisar(); });
 
   if (metricas && metricas.cego) {
