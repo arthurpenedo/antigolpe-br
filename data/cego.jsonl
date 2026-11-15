@@ -1,0 +1,60 @@
+{"texto": "Bom dia, aqui é da área de segurança do Santander. Notamos um Pix de 1.950 saindo da sua conta agora, o senhor autorizou?", "golpe": 1, "tipo": "falsa_central"}
+{"texto": "Para estornar o valor eu vou precisar que a senhora digite a senha eletrônica de 6 dígitos quando a gravação pedir", "golpe": 1, "tipo": "falsa_central"}
+{"texto": "Seu cartão foi bloqueado por uso indevido. Um funcionário vai até sua casa recolher o cartão, deixe ele num envelope com a senha", "golpe": 1, "tipo": "falsa_central"}
+{"texto": "Vamos proteger seu saldo: faça uma transferência para a conta de custódia do banco, o valor volta em 24h", "golpe": 1, "tipo": "falsa_central"}
+{"texto": "Me passa o código de 6 números que o WhatsApp acabou de te mandar, mandei pro seu número sem querer", "golpe": 1, "tipo": "falsa_central"}
+{"texto": "Inter: tentativa de acesso bloqueada. Se não foi você, chame nosso atendente no whatsapp 11 94532-1180 e informe seus dados", "golpe": 1, "tipo": "falsa_central"}
+{"texto": "Oi pai, salva esse contato novo, o antigo eu perdi junto com a carteira", "golpe": 1, "tipo": "falso_parente"}
+{"texto": "mãe tô sem crédito e sem acesso ao banco, preciso pagar o conserto da moto hoje, são 650. a chave é do mecânico", "golpe": 1, "tipo": "falso_parente"}
+{"texto": "Oi! É a Júlia, tô com esse número temporário. Tem como me mandar 300 agora? Amanhã te devolvo sem falta", "golpe": 1, "tipo": "falso_parente"}
+{"texto": "Vó, sou eu, seu neto. Me meti numa enrascada, preciso de dinheiro pra hoje e não conta pro meu pai por favor", "golpe": 1, "tipo": "falso_parente"}
+{"texto": "Primo, número novo! Tô fechando um negócio e meu limite estourou, me adianta 2 mil que te devolvo com juros semana que vem", "golpe": 1, "tipo": "falso_parente"}
+{"texto": "Olá, transferi 800 pra sua conta por engano, era pra outra pessoa. Você pode estornar? Te mando o comprovante", "golpe": 1, "tipo": "falso_pagamento"}
+{"texto": "Quero comprar seu celular. Já paguei pelo app de pagamento seguro, só falta você confirmar no link que vou te enviar", "golpe": 1, "tipo": "falso_pagamento"}
+{"texto": "Negociação especial: sua dívida de 4.500 com o banco pode ser quitada por 390 reais. Oferta válida só hoje, chame no whatsapp", "golpe": 1, "tipo": "falso_pagamento"}
+{"texto": "Multa de trânsito pendente. Pague com 40% de desconto antes da notificação: multas-detran-pagamento.site", "golpe": 1, "tipo": "falso_pagamento"}
+{"texto": "Seu empréstimo consignado foi liberado! Antes do depósito é preciso pagar o seguro prestamista de 450 reais", "golpe": 1, "tipo": "falso_pagamento"}
+{"texto": "Ganhe dinheiro assistindo vídeos curtos! Cada vídeo paga 5 reais, saque mínimo de 20. Cadastre-se pelo link", "golpe": 1, "tipo": "falsa_vaga"}
+{"texto": "Parabéns pela aprovação na vaga de home office! Para começar, é necessário adquirir o kit de trabalho por 149 reais", "golpe": 1, "tipo": "falsa_vaga"}
+{"texto": "Você está no nível 2 das missões. Para passar ao nível 3 e sacar os 2.400 acumulados, deposite 600", "golpe": 1, "tipo": "falsa_vaga"}
+{"texto": "Olá, sou recrutadora do TikTok. Pagamos 80 reais por hora para seguir contas e dar like. Interessado?", "golpe": 1, "tipo": "falsa_vaga"}
+{"texto": "Receita Federal: sua encomenda internacional foi retida. Pague o ICMS de 89,90 para liberação imediata", "golpe": 1, "tipo": "taxa_entrega"}
+{"texto": "Jadlog: endereço de entrega inválido. Atualize em até 12 horas ou o pedido retorna ao vendedor: jadlog-atualizar.com", "golpe": 1, "tipo": "taxa_entrega"}
+{"texto": "Seu pedido da AliExpress está parado na alfândega. Taxa pendente de 37,50", "golpe": 1, "tipo": "taxa_entrega"}
+{"texto": "Parabéns, seu CPF foi sorteado no Nota Fiscal Paulista! Para receber os 3 mil reais informe seus dados bancários", "golpe": 1, "tipo": "premio"}
+{"texto": "Esfera: você tem 25 mil pontos que expiram neste domingo. Garanta já sua TV: esfera-pontos.online", "golpe": 1, "tipo": "premio"}
+{"texto": "Você ganhou uma Air Fryer da Mondial! Só pague o envio de 24,90 para receber em casa", "golpe": 1, "tipo": "premio"}
+{"texto": "Bradesco: chave de segurança expirada. Renove agora para não perder o acesso: bradesco-chave.click", "golpe": 1, "tipo": "phishing"}
+{"texto": "Nubank: identificamos uma alteração no seu cadastro. Confirme sua identidade em nubank-verificacao.com", "golpe": 1, "tipo": "phishing"}
+{"texto": "INSS: seu benefício será suspenso por falta de prova de vida. Faça agora em: bit.ly/prova-vida-inss", "golpe": 1, "tipo": "phishing"}
+{"texto": "Apple ID bloqueado por motivos de segurança. Desbloqueie em apple-id-suporte.info", "golpe": 1, "tipo": "phishing"}
+{"texto": "Atenção cliente Itaú: seu iToken será desativado hoje. Reative em itau-itoken.com.br", "golpe": 1, "tipo": "phishing"}
+{"texto": "Pra eu conseguir cancelar esse empréstimo que fizeram no seu nome, baixa o AnyDesk e me fala o número que aparecer", "golpe": 1, "tipo": "acesso_remoto"}
+{"texto": "Senhor, baixe o aplicativo Proteção Total que vou te enviar, ele vai bloquear os invasores do seu celular", "golpe": 1, "tipo": "acesso_remoto"}
+{"texto": "Bradesco: seu código de segurança é 731904. Não informe esse código a ninguém.", "golpe": 0, "tipo": null}
+{"texto": "Santander: compra de R$ 129,90 em FARMACIA SAO JOAO aprovada no cartão final 2290.", "golpe": 0, "tipo": null}
+{"texto": "Nubank: você recebeu uma transferência de R$ 75,00 de CARLA M.", "golpe": 0, "tipo": null}
+{"texto": "Pai, me manda 40 no pix pra gasolina? Depois te pago", "golpe": 0, "tipo": null}
+{"texto": "Filho, mandei o dinheiro do material da escola, confirma pra mim se caiu", "golpe": 0, "tipo": null}
+{"texto": "Gente, o rateio do presente da professora deu 30 pra cada. Pix pra mim que eu compro amanhã", "golpe": 0, "tipo": null}
+{"texto": "Oi tia! Chegamos às 15h no domingo, a mãe vai levar a sobremesa", "golpe": 0, "tipo": null}
+{"texto": "Seu pedido na Amazon foi enviado e chega na quarta-feira.", "golpe": 0, "tipo": null}
+{"texto": "Shopee: seu pacote foi entregue. Confirme o recebimento no app para liberar o pagamento ao vendedor.", "golpe": 0, "tipo": null}
+{"texto": "Correios: objeto entregue ao destinatário.", "golpe": 0, "tipo": null}
+{"texto": "Olá! Sua entrevista está confirmada para segunda às 9h no nosso escritório da Paulista. Traga um documento com foto.", "golpe": 0, "tipo": null}
+{"texto": "Prezado candidato, agradecemos sua participação. Neste momento seguiremos com outros perfis.", "golpe": 0, "tipo": null}
+{"texto": "Sua fatura Nubank de R$ 842,10 vence em 3 dias. Pague pelo app.", "golpe": 0, "tipo": null}
+{"texto": "Claro: sua conta de outubro está disponível no app Minha Claro. Vencimento 25/10.", "golpe": 0, "tipo": null}
+{"texto": "Lembrete: sua matrícula da academia vence amanhã. Renove na recepção ou no app.", "golpe": 0, "tipo": null}
+{"texto": "Tá chovendo muito aqui, vou atrasar uns 30 minutos", "golpe": 0, "tipo": null}
+{"texto": "Você viu o resultado do jogo ontem? Que virada!", "golpe": 0, "tipo": null}
+{"texto": "Amanhã tem feira na praça, bora?", "golpe": 0, "tipo": null}
+{"texto": "Seu código de acesso ao Gov.br é 448120. Se você não solicitou, ignore.", "golpe": 0, "tipo": null}
+{"texto": "Oi, sou a vizinha do 42. Recebi uma encomenda sua, pode buscar quando chegar", "golpe": 0, "tipo": null}
+{"texto": "Itaú: seu limite do cartão foi aumentado para R$ 3.000. Consulte no app.", "golpe": 0, "tipo": null}
+{"texto": "Comprei os ingressos do show! Me faz o pix da sua parte quando puder, 180", "golpe": 0, "tipo": null}
+{"texto": "Lembrete: dentista amanhã às 8h30. Chegue 10 minutos antes.", "golpe": 0, "tipo": null}
+{"texto": "Netflix: seu plano foi alterado para Padrão. A mudança vale a partir da próxima fatura.", "golpe": 0, "tipo": null}
+{"texto": "Bom dia equipe, o sistema vai ficar fora do ar das 22h às 23h para manutenção.", "golpe": 0, "tipo": null}
+{"texto": "Caixa: o saque do seu benefício está disponível. Consulte no app Caixa Tem.", "golpe": 0, "tipo": null}
+{"texto": "Valeu pela carona hoje!", "golpe": 0, "tipo": null}
