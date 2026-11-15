@@ -41,6 +41,10 @@ def _cod(r: random.Random) -> str:
 
 GOLPES: dict[str, list[str]] = {
     "falsa_central": [
+        "{banco}: acesso de novo aparelho detectado. Se não foi você, responda com o código que enviamos para cancelar.",
+        "Compra de {valor} aprovada no cartão final {cod4}. Não reconhece? Ligue agora 0800 {cod4} 2210, atendimento 24h.",
+        "Não precisa ir na agência, o gerente de lá não sabe desse processo. Resolvemos tudo por telefone mesmo.",
+        "Vou te passar para o setor de segurança. Quando chegar o SMS com o código, lê ele pra mim que eu cancelo a compra.",
         "{banco}: identificamos uma compra suspeita de {valor} no seu cartão. Se não reconhece, responda NÃO "
         "e aguarde a ligação da central de segurança.",
         "Aqui é da central de segurança do {banco}. Para cancelar a transação não reconhecida, me informe o "
@@ -58,6 +62,8 @@ GOLPES: dict[str, list[str]] = {
         "sigiloso. Transfira {valor} para a conta de proteção indicada.",
     ],
     "falso_parente": [
+        "{parente}, sou eu! Me meti numa encrenca e preciso de {valor} hoje. Não conta pro pai, depois te explico",
+        "Oi {parente}, to num número emprestado, o meu descarregou. Me empresta {valor}? Te pago amanhã sem falta",
         "Oi {parente}, troquei de número, salva esse aqui{emoji}",
         "{parente} é eu, meu celular quebrou, esse é meu número novo. Consegue me fazer um pix de {valor}? Te "
         "devolvo amanhã",
@@ -71,6 +77,9 @@ GOLPES: dict[str, list[str]] = {
         "que é da minha amiga",
     ],
     "falso_pagamento": [
+        "Já fiz o pix do produto, olha o comprovante aí. Meu motoboy passa pra retirar em 30 minutos.",
+        "Seu empréstimo de {valor2} foi aprovado! Para liberar o depósito pague a taxa de IOF de {valor}.",
+        "Quero comprar. Paguei pelo site de pagamento seguro, confirme o recebimento no link {link} para liberar o valor.",
         "Olá {nome}, seu boleto com desconto de 70% está disponível só hoje. Acesse {link} e quite sua dívida.",
         "Fiz um pix de {valor} pra você por engano, valor errado. Pode devolver pra essa chave por favor?{emoji}",
         "Segunda via da sua fatura {banco} com desconto: clique no link {link} e pague até as 18h.",
@@ -79,6 +88,9 @@ GOLPES: dict[str, list[str]] = {
         "Sua conta de luz está atrasada e será cortada amanhã. Novo boleto atualizado no whatsapp, clique: {link}",
     ],
     "falsa_vaga": [
+        "Ganhe por cada like! Trabalho simples dando like em vídeos, pagamento na hora via pix. Chama aqui",
+        "Missão do dia concluída 🎉 Entre no grupo VIP do Telegram e ganhe retorno de 40% nas próximas tarefas.",
+        "Você chegou ao nível 2. Para sacar seus {valor} faça a recarga de {valor2} e desbloqueie o próximo nível.",
         "Olá! Vaga home office: ganhe de R$ 200 a R$ 800 por dia curtindo vídeos no YouTube. Responda SIM.",
         "Oi {nome}, vi seu currículo. Temos trabalho pelo celular avaliando produtos da {loja}, ganhe {valor} "
         "por dia. Chama no zap!",
@@ -98,6 +110,8 @@ GOLPES: dict[str, list[str]] = {
         "{loja}: seu pedido foi taxado na alfândega. Regularize o pagamento hoje para liberação: {link}",
     ],
     "premio": [
+        "Seu número foi premiado na promoção da {loja}! Prêmio de {valor}. Fale com nosso atendente para receber.",
+        "Você ganhou um vale-compras de {valor}! Responda a pesquisa e resgate hoje.",
         "Parabéns {nome}! Você foi sorteado e ganhou um iPhone 15. Para receber pague apenas o frete em {link}",
         "Seus 12.450 pontos {banco} expiram hoje! Resgate agora em {link}{emoji}",
         "Você foi contemplado no sorteio da {loja}! Prêmio de {valor}. Pague a taxa de liberação para receber.",
@@ -115,6 +129,8 @@ GOLPES: dict[str, list[str]] = {
         "Sua conta será bloqueada por falta de recadastramento. Acesse {link}{emoji}",
     ],
     "acesso_remoto": [
+        "Sou do suporte técnico, preciso acessar seu celular remotamente para remover o vírus. Baixe o app que te mandei.",
+        "Para concluir o cancelamento vamos espelhar a tela do seu celular. Instale o app indicado pela loja de aplicativos.",
         "Para resolver o problema da sua conta instale o aplicativo de suporte AnyDesk e me passe o número que "
         "aparecer.",
         "Aqui é do suporte do {banco}. Baixe o app de segurança neste link {link} para proteger sua conta.",
@@ -131,6 +147,10 @@ LEGITIMAS: dict[str, list[str]] = {
         "{loja}: use o código {cod} para confirmar seu login. Válido por 10 minutos.",
     ],
     "aviso_banco": [
+        "{banco}: seu Pix agendado de {valor} para {nome} foi realizado.",
+        "{banco}: seu limite foi aumentado para {valor}. Consulte no app.",
+        "{banco}: Pix de {valor} enviado para {nome} às {hora}.",
+        "{banco}: transferência recebida de {valor}. Saldo atualizado no app.",
         "{banco}: compra aprovada de {valor} em {loja}, cartão final {cod4}. Não reconhece? Ligue para o número "
         "no verso do seu cartão.",
         "{banco}: Pix de {valor} recebido de {nome}. Confira no app oficial.",
@@ -141,6 +161,11 @@ LEGITIMAS: dict[str, list[str]] = {
         "Seu cartão novo foi enviado e chega em até 7 dias úteis. Desbloqueie pelo app oficial.",
     ],
     "familia": [
+        "{parente}, faz um pix de {valor} pra mim? É pra excursão da escola, a chave é meu cpf",
+        "Galera, o rateio do presente deu {valor} pra cada, manda o pix pra mim",
+        "Quem ainda não pagou o churrasco faz o pix pra mim, {valor} cada",
+        "{parente} me empresta {valor} até sexta? Meu salário atrasou",
+        "Já te devolvi o dinheiro, olha no extrato",
         "{parente}, me manda {valor} no pix pra eu pagar a academia? Te devolvo sexta{emoji}",
         "Oi {parente}! Chego às 19h, quer que eu passe no mercado?",
         "Fiz o pix do aluguel agora, olha aí se caiu",
@@ -159,6 +184,9 @@ LEGITIMAS: dict[str, list[str]] = {
         "Pessoal, o almoço de fim de ano vai ser dia 20. Confirmem presença com a {nome}.",
     ],
     "compra": [
+        "Seu pedido #{cod} foi entregue. Esperamos que goste!",
+        "{loja}: seu pacote foi entregue. Confirme o recebimento no app.",
+        "Seu pedido saiu para entrega! O entregador chega em 20 minutos.",
         "{loja}: seu pedido de {produto} foi enviado! Acompanhe a entrega pelo app.",
         "Correios: objeto BR{cod}BR saiu para entrega. Rastreie em correios.com.br",
         "Seu {produto} chega amanhã entre 8h e 18h. Não é preciso pagar nada na entrega.",
@@ -179,6 +207,10 @@ LEGITIMAS: dict[str, list[str]] = {
         "Oi {nome}, tudo certo para a entrega do {produto}? O pix pode ser feito no ato, combinado?",
     ],
     "conversa": [
+        "Você tem um novo seguidor no Instagram",
+        "{nome} curtiu sua foto",
+        "Vou atrasar uns 15 minutos, trânsito tá parado",
+        "Amanhã tem churrasco na casa do {nome}, bora?",
         "Bora ver o jogo hoje? Começa às 21h",
         "Kkkkk viu o vídeo que mandei no grupo?",
         "Chegou bem? Me avisa",

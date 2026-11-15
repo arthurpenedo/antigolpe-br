@@ -28,6 +28,7 @@ antigolpe = ["modelo.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 120
@@ -35,3 +36,8 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/antigolpe/regras.py" = ["E501"]
+"src/antigolpe/dados.py" = ["E501"]

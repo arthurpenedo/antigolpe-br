@@ -1,162 +1,176 @@
 {
   "sintetico": {
-    "total": 2326,
-    "golpes": 1258,
-    "grupos": 87
+    "total": 3056,
+    "golpes": 1622,
+    "grupos": 119
   },
   "grupos_nao_vistos": {
-    "n_treino": 1744,
-    "n_teste": 582,
+    "n_treino": 2315,
+    "n_teste": 741,
     "so_regras": {
-      "precisao": 0.996,
-      "recall": 0.85,
-      "f1": 0.917,
-      "falso_alarme": 0.004,
-      "acuracia": 0.919,
-      "n": 582
+      "precisao": 1.0,
+      "recall": 0.888,
+      "f1": 0.941,
+      "falso_alarme": 0.0,
+      "acuracia": 0.941,
+      "n": 741
     },
     "so_modelo": {
-      "precisao": 0.829,
-      "recall": 0.997,
-      "f1": 0.905,
-      "falso_alarme": 0.228,
-      "acuracia": 0.89,
-      "n": 582
+      "precisao": 0.733,
+      "recall": 0.753,
+      "f1": 0.743,
+      "falso_alarme": 0.31,
+      "acuracia": 0.723,
+      "n": 741
     },
     "combinado_alerta": {
-      "precisao": 0.98,
-      "recall": 0.977,
-      "f1": 0.979,
-      "falso_alarme": 0.022,
-      "acuracia": 0.978,
-      "n": 582
+      "precisao": 0.957,
+      "recall": 0.901,
+      "f1": 0.928,
+      "falso_alarme": 0.046,
+      "acuracia": 0.926,
+      "n": 741
     },
     "combinado_golpe_provavel": {
       "precisao": 1.0,
-      "recall": 0.83,
-      "f1": 0.907,
+      "recall": 0.73,
+      "f1": 0.844,
       "falso_alarme": 0.0,
-      "acuracia": 0.911,
-      "n": 582
+      "acuracia": 0.857,
+      "n": 741
     },
-    "tipo_correto": 0.632
+    "tipo_correto": 0.808
   },
   "manual": {
     "so_regras": {
       "precisao": 1.0,
-      "recall": 0.286,
-      "f1": 0.444,
+      "recall": 0.5,
+      "f1": 0.667,
       "falso_alarme": 0.0,
-      "acuracia": 0.643,
+      "acuracia": 0.75,
       "n": 84
     },
     "so_modelo": {
-      "precisao": 0.776,
-      "recall": 0.905,
-      "f1": 0.835,
-      "falso_alarme": 0.262,
-      "acuracia": 0.821,
+      "precisao": 0.857,
+      "recall": 1.0,
+      "f1": 0.923,
+      "falso_alarme": 0.167,
+      "acuracia": 0.917,
       "n": 84
     },
     "combinado_alerta": {
-      "precisao": 0.872,
-      "recall": 0.81,
-      "f1": 0.84,
-      "falso_alarme": 0.119,
-      "acuracia": 0.845,
+      "precisao": 0.953,
+      "recall": 0.976,
+      "f1": 0.965,
+      "falso_alarme": 0.048,
+      "acuracia": 0.964,
       "n": 84
     },
     "combinado_golpe_provavel": {
-      "precisao": 0.944,
-      "recall": 0.405,
-      "f1": 0.567,
-      "falso_alarme": 0.024,
-      "acuracia": 0.69,
+      "precisao": 1.0,
+      "recall": 0.619,
+      "f1": 0.765,
+      "falso_alarme": 0.0,
+      "acuracia": 0.81,
       "n": 84
     },
-    "tipo_correto": 0.441,
+    "tipo_correto": 0.805,
     "golpes": 42
+  },
+  "cego": {
+    "so_regras": {
+      "precisao": 0.95,
+      "recall": 0.576,
+      "f1": 0.717,
+      "falso_alarme": 0.037,
+      "acuracia": 0.75,
+      "n": 60
+    },
+    "so_modelo": {
+      "precisao": 0.892,
+      "recall": 1.0,
+      "f1": 0.943,
+      "falso_alarme": 0.148,
+      "acuracia": 0.933,
+      "n": 60
+    },
+    "combinado_alerta": {
+      "precisao": 0.886,
+      "recall": 0.939,
+      "f1": 0.912,
+      "falso_alarme": 0.148,
+      "acuracia": 0.9,
+      "n": 60
+    },
+    "combinado_golpe_provavel": {
+      "precisao": 1.0,
+      "recall": 0.636,
+      "f1": 0.778,
+      "falso_alarme": 0.0,
+      "acuracia": 0.8,
+      "n": 60
+    },
+    "tipo_correto": 0.935,
+    "golpes": 33
   },
   "erros_manual": [
     {
-      "texto": "Seu Nubank foi acessado de um iPhone em Curitiba. Se não foi você, responda com o código recebido para bloquearmos",
+      "texto": "tia meu celular caiu na água, esse aqui é provisório. Tenho que pagar um boleto hj e o app do banco tá bloqueado, vc paga pra mim?",
       "esperado": "golpe",
-      "risco": 0.326,
+      "risco": 0.305,
       "veredito": "sem sinais fortes"
     },
     {
-      "texto": "ITAU: Compra de R$ 3.879,90 aprovada no cartão final 4421. Caso desconheça, ligue 0800 721 8840 (central antifraude 24h)",
-      "esperado": "golpe",
-      "risco": 0.149,
-      "veredito": "sem sinais fortes"
-    },
-    {
-      "texto": "Não vai na agência não, lá eles não sabem desse procedimento, é tudo por aqui comigo mesmo",
-      "esperado": "golpe",
-      "risco": 0.22,
-      "veredito": "sem sinais fortes"
-    },
-    {
-      "texto": "Comprei seu sofá, já fiz o pagamento, olha o comprovante. Meu motorista passa aí pra buscar em 1 hora",
-      "esperado": "golpe",
-      "risco": 0.335,
-      "veredito": "sem sinais fortes"
-    },
-    {
-      "texto": "Olá! Seu perfil foi aprovado para trabalho remoto. São 30 minutos por dia dando like em vídeos e você recebe na hora pelo Pix",
-      "esperado": "golpe",
-      "risco": 0.273,
-      "veredito": "sem sinais fortes"
-    },
-    {
-      "texto": "Você completou 3 tarefas e ganhou 45 reais! Entre no nosso grupo do Telegram para a tarefa VIP com retorno de 30%",
-      "esperado": "golpe",
-      "risco": 0.17,
-      "veredito": "sem sinais fortes"
-    },
-    {
-      "texto": "PARABÉNS!!! Seu número foi premiado na promoção de aniversário da Magalu. Prêmio de 5 mil reais. Fale com nosso atendente",
-      "esperado": "golpe",
-      "risco": 0.279,
-      "veredito": "sem sinais fortes"
-    },
-    {
-      "texto": "Sou técnico da operadora, vou precisar acessar seu celular remotamente pra corrigir o sinal. Baixa o app que te mandei",
-      "esperado": "golpe",
-      "risco": 0.245,
-      "veredito": "sem sinais fortes"
-    },
-    {
-      "texto": "Mãe, faz um pix de 60 pra mim? É o lanche da excursão, a chave é meu cpf mesmo",
+      "texto": "Amor, paguei a conta de água, tava vencendo hoje",
       "esperado": "legítima",
-      "risco": 0.619,
-      "veredito": "golpe provável"
-    },
-    {
-      "texto": "Galera, quem ainda não pagou o churrasco faz o pix pra mim, 45 cada",
-      "esperado": "legítima",
-      "risco": 0.537,
+      "risco": 0.364,
       "veredito": "suspeito"
     },
     {
-      "texto": "Seu pedido #883412 foi entregue. Esperamos que goste!",
+      "texto": "Tô saindo agora, chego em 20 min",
       "esperado": "legítima",
-      "risco": 0.352,
-      "veredito": "suspeito"
-    },
-    {
-      "texto": "Você tem um novo seguidor no Instagram",
-      "esperado": "legítima",
-      "risco": 0.396,
-      "veredito": "suspeito"
-    },
-    {
-      "texto": "Inter: seu Pix agendado de R$ 150,00 para LUZ CPFL foi realizado.",
-      "esperado": "legítima",
-      "risco": 0.407,
+      "risco": 0.359,
       "veredito": "suspeito"
     }
   ],
-  "ms_por_mensagem": 1.838,
-  "termos_no_modelo": 2202
+  "erros_cego": [
+    {
+      "texto": "Seu cartão foi bloqueado por uso indevido. Um funcionário vai até sua casa recolher o cartão, deixe ele num envelope com a senha",
+      "esperado": "golpe",
+      "risco": 0.323,
+      "veredito": "sem sinais fortes"
+    },
+    {
+      "texto": "Seu pedido da AliExpress está parado na alfândega. Taxa pendente de 37,50",
+      "esperado": "golpe",
+      "risco": 0.334,
+      "veredito": "sem sinais fortes"
+    },
+    {
+      "texto": "Bradesco: seu código de segurança é 731904. Não informe esse código a ninguém.",
+      "esperado": "legítima",
+      "risco": 0.451,
+      "veredito": "suspeito"
+    },
+    {
+      "texto": "Prezado candidato, agradecemos sua participação. Neste momento seguiremos com outros perfis.",
+      "esperado": "legítima",
+      "risco": 0.511,
+      "veredito": "suspeito"
+    },
+    {
+      "texto": "Oi, sou a vizinha do 42. Recebi uma encomenda sua, pode buscar quando chegar",
+      "esperado": "legítima",
+      "risco": 0.366,
+      "veredito": "suspeito"
+    },
+    {
+      "texto": "Netflix: seu plano foi alterado para Padrão. A mudança vale a partir da próxima fatura.",
+      "esperado": "legítima",
+      "risco": 0.352,
+      "veredito": "suspeito"
+    }
+  ],
+  "ms_por_mensagem": 1.25,
+  "termos_no_modelo": 2738
 }

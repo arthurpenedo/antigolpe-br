@@ -4,6 +4,9 @@
    detector generaliza para frases que nunca viu (e não só para variações das mesmas).
 2. Conjunto escrito à mão (data/manual.jsonl): mensagens com redação diferente dos modelos de frase,
    incluindo casos difíceis (família pedindo Pix de verdade, banco mandando código legítimo).
+   Foi usado para ajustar regras e modelos de frase (é o conjunto de desenvolvimento).
+3. Conjunto cego (data/cego.jsonl): escrito antes de qualquer ajuste e nunca usado para ajustar nada.
+   É o número que vale.
 
 Compara três abordagens: só regras, só modelo e as duas juntas.
 """
@@ -73,12 +76,14 @@ def separar_por_grupo(linhas: list[dict], frac_teste: float = 0.25, semente: int
 def avaliar(saida: str | Path | None = None) -> tuple[dict, dict]:
     sint = gerar()
     treino, teste = separar_por_grupo(sint)
-    m_parcial = treinar([x["texto"] for x in treino], [x["golpe"] for x in treino])
+    m_parcial = treinar([x["texto"] for x in treino], [x["golpe"] for x in treino], [x["tipo"] for x in treino])
     res_grupos, _ = comparar(teste, m_parcial)
 
-    m_final = treinar([x["texto"] for x in sint], [x["golpe"] for x in sint])
+    m_final = treinar([x["texto"] for x in sint], [x["golpe"] for x in sint], [x["tipo"] for x in sint])
     manual = ler_jsonl(RAIZ / "data" / "manual.jsonl")
     res_manual, erros = comparar(manual, m_final)
+    cego = ler_jsonl(RAIZ / "data" / "cego.jsonl")
+    res_cego, erros_cego = comparar(cego, m_final)
 
     inicio = time.perf_counter()
     for x in manual:
@@ -90,7 +95,9 @@ def avaliar(saida: str | Path | None = None) -> tuple[dict, dict]:
                       "grupos": len({x["grupo"] for x in sint})},
         "grupos_nao_vistos": {"n_treino": len(treino), "n_teste": len(teste), **res_grupos},
         "manual": {**res_manual, "golpes": sum(x["golpe"] for x in manual)},
+        "cego": {**res_cego, "golpes": sum(x["golpe"] for x in cego)},
         "erros_manual": erros,
+        "erros_cego": erros_cego,
         "ms_por_mensagem": round(ms, 3),
         "termos_no_modelo": len(m_final["vocab"]),
     }

@@ -31,9 +31,9 @@ def ngramas(toks: list[str]) -> list[str]:
     return toks + [f"{a} {b}" for a, b in zip(toks, toks[1:])]
 
 
-def prob_modelo(texto: str, modelo: dict | None = None) -> float:
-    m = modelo or carregar_modelo()
-    vocab, idf, coef = m["vocab"], m["idf"], m["coef"]
+def vetor(texto: str, m: dict) -> dict[int, float]:
+    """TF-IDF esparso com norma L2 (igual ao TfidfVectorizer do scikit-learn)."""
+    vocab, idf = m["vocab"], m["idf"]
     contagem: dict[int, int] = {}
     for g in ngramas(tokens(texto)):
         i = vocab.get(g)
@@ -41,8 +41,25 @@ def prob_modelo(texto: str, modelo: dict | None = None) -> float:
             contagem[i] = contagem.get(i, 0) + 1
     pesos = {i: c * idf[i] for i, c in contagem.items()}
     norma = math.sqrt(sum(v * v for v in pesos.values())) or 1.0
-    z = m["intercept"] + sum(coef[i] * v / norma for i, v in pesos.items())
+    return {i: v / norma for i, v in pesos.items()}
+
+
+def prob_modelo(texto: str, modelo: dict | None = None) -> float:
+    m = modelo or carregar_modelo()
+    z = m["intercept"] + sum(m["coef"][i] * v for i, v in vetor(texto, m).items())
     return 1.0 / (1.0 + math.exp(-z))
+
+
+def probs_tipo(texto: str, modelo: dict | None = None) -> dict[str, float]:
+    m = modelo or carregar_modelo()
+    if "tipos" not in m:
+        return {}
+    v = vetor(texto, m)
+    zs = [b + sum(linha[i] * x for i, x in v.items()) for linha, b in zip(m["tipos_coef"], m["tipos_intercept"])]
+    topo = max(zs)
+    ex = [math.exp(z - topo) for z in zs]
+    total = sum(ex)
+    return {t: e / total for t, e in zip(m["tipos"], ex)}
 
 
 def prob_regras(sinais: list[Sinal], achados: list[_links.Achado]) -> float:
@@ -96,8 +113,9 @@ class Resultado:
         }
 
 
-def _tipo(sinais: list[Sinal], achados: list[_links.Achado]) -> str | None:
-    soma: dict[str, float] = {}
+def _tipo(sinais: list[Sinal], achados: list[_links.Achado], p_tipos: dict[str, float]) -> str | None:
+    """Soma o peso das regras de cada tipo com a probabilidade do classificador de tipo."""
+    soma: dict[str, float] = dict(p_tipos)
     for s in sinais:
         if s.regra.tipo and not s.protecao:
             soma[s.regra.tipo] = soma.get(s.regra.tipo, 0) + s.regra.peso
@@ -119,5 +137,5 @@ def analisar(texto: str, modelo: dict | None = None) -> Resultado:
         veredito = "suspeito"
     else:
         veredito = "sem sinais fortes"
-    tipo = _tipo(sinais, achados) if veredito != "sem sinais fortes" else None
+    tipo = _tipo(sinais, achados, probs_tipo(texto, modelo)) if veredito != "sem sinais fortes" else None
     return Resultado(risco, veredito, tipo, pm, pr, sinais, achados)

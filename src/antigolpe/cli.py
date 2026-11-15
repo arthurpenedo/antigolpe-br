@@ -37,14 +37,18 @@ def _treinar() -> None:
     from .treino import salvar
 
     rel, modelo = avaliar(RAIZ / "relatorios" / "metricas.json")
+    (RAIZ / "docs" / "metricas.json").write_text(
+        json.dumps({k: rel[k] for k in ("grupos_nao_vistos", "manual", "cego")}, ensure_ascii=False), encoding="utf-8")
     salvar(modelo, CAMINHO_MODELO, RAIZ / "docs" / "modelo.json")
     from .regras import para_json
 
     (RAIZ / "docs" / "regras.json").write_text(json.dumps(para_json(), ensure_ascii=False), encoding="utf-8")
-    print(json.dumps({k: v for k, v in rel.items() if k != "erros_manual"}, ensure_ascii=False, indent=2))
+    print(json.dumps({k: v for k, v in rel.items() if not k.startswith("erros")}, ensure_ascii=False, indent=2))
 
 
 def principal(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "treinar":
         _treinar()
