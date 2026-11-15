@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>É golpe? · antigolpe-br</title>
+<meta name="description" content="Cole a mensagem suspeita e veja se é golpe: falsa central, falso parente, Pix, taxa de entrega, phishing. Roda no seu navegador, nada é enviado.">
+<meta property="og:title" content="É golpe? Cole a mensagem e descubra">
+<meta property="og:description" content="Detector explicável de golpes em mensagens. Mostra os trechos que denunciam o golpe e o que fazer. Gratuito e 100% no navegador.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 4 7v8c0 7.5 5.1 13.6 12 15 6.9-1.4 12-7.5 12-15V7z' fill='%23d9480f'/><path d='m11 16 4 4 7-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+<style>
+:root {
+  --bg: #f7f5f2; --card: #ffffff; --ink: #1d1b19; --muted: #6b655e; --line: #e6e1da;
+  --brand: #d9480f; --brand-ink: #ffffff;
+  --danger: #c92a2a; --danger-bg: #fff0f0; --warn: #b35c00; --warn-bg: #fff6e6; --ok: #2b8a3e; --ok-bg: #ebfbee;
+  --mark-bad: #ffd8d8; --mark-good: #d3f9d8; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 8px 24px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141312; --card: #1e1c1a; --ink: #f1ede8; --muted: #a39b92; --line: #34302c;
+    --brand: #ff6b2c; --brand-ink: #1a0c04;
+    --danger: #ff8787; --danger-bg: #3a1d1d; --warn: #ffc078; --warn-bg: #3a2c16; --ok: #8ce99a; --ok-bg: #19301f;
+    --mark-bad: #6b2a2a; --mark-good: #24502e; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141312; --card: #1e1c1a; --ink: #f1ede8; --muted: #a39b92; --line: #34302c;
+  --brand: #ff6b2c; --brand-ink: #1a0c04;
+  --danger: #ff8787; --danger-bg: #3a1d1d; --warn: #ffc078; --warn-bg: #3a2c16; --ok: #8ce99a; --ok-bg: #19301f;
+  --mark-bad: #6b2a2a; --mark-good: #24502e; --shadow: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+header h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -.02em; }
+header p { color: var(--muted); margin: 0 0 24px; }
+.tag { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; margin-bottom: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
+textarea { width: 100%; min-height: 130px; resize: vertical; border: 1px solid var(--line); border-radius: 12px; padding: 14px; font: inherit; background: var(--bg); color: var(--ink); }
+textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 12px; }
+button.primario { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); font-weight: 600; padding: 10px 20px; }
+.exemplos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.exemplos span { font-size: 13px; color: var(--muted); width: 100%; }
+.exemplos button { font-size: 13px; padding: 5px 10px; border-radius: 99px; }
+#resultado { margin-top: 20px; display: none; }
+.veredito { display: flex; gap: 16px; align-items: center; border-radius: 12px; padding: 16px; }
+.veredito.golpe { background: var(--danger-bg); color: var(--danger); }
+.veredito.suspeito { background: var(--warn-bg); color: var(--warn); }
+.veredito.seguro { background: var(--ok-bg); color: var(--ok); }
+.medidor { flex: none; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 22px; }
+.medidor i { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--card); font-style: normal; color: var(--ink); }
+.veredito h2 { margin: 0; font-size: 22px; }
+.veredito p { margin: 2px 0 0; color: var(--ink); }
+h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
+.msg { white-space: pre-wrap; word-break: break-word; background: var(--bg); border-radius: 12px; padding: 14px; border: 1px solid var(--line); }
+mark { background: var(--mark-bad); color: inherit; border-radius: 4px; padding: 0 2px; }
+mark.bom { background: var(--mark-good); }
+ul.motivos { margin: 0; padding-left: 0; list-style: none; }
+ul.motivos li { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; }
+ul.motivos li:last-child { border-bottom: 0; }
+.ponto { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 8px; background: var(--danger); }
+.ponto.bom { background: var(--ok); }
+.ponto.link { background: var(--warn); }
+.dica { border-left: 4px solid var(--brand); background: var(--bg); padding: 12px 14px; border-radius: 0 12px 12px 0; }
+.barras { font-size: 13px; color: var(--muted); margin-top: 10px; }
+section.sobre { margin-top: 36px; color: var(--muted); font-size: 15px; }
+section.sobre table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0 16px; }
+section.sobre th, section.sobre td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+section.sobre th { color: var(--ink); }
+a { color: var(--brand); }
+footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="tag">🔒 Roda no seu navegador · nada é enviado</div>
+    <h1>Recebeu uma mensagem estranha? Veja se é golpe.</h1>
+    <p>Cole o texto do WhatsApp, SMS ou e-mail. O detector mostra os trechos que denunciam o golpe, qual é o tipo e o que fazer.</p>
+  </header>
+
+  <div class="card">
+    <label for="texto" style="font-weight:600">Mensagem</label>
+    <textarea id="texto" placeholder="Ex.: Oi mãe, troquei de número, salva esse aqui. Consegue me fazer um pix?"></textarea>
+    <div class="acoes">
+      <button class="primario" id="analisar">Analisar</button>
+      <button id="limpar">Limpar</button>
+    </div>
+    <div class="exemplos" id="exemplos"><span>Ou teste um exemplo:</span></div>
+
+    <div id="resultado" aria-live="polite">
+      <div class="veredito" id="veredito">
+        <div class="medidor" id="medidor"><i id="nota">0</i></div>
+        <div><h2 id="titulo"></h2><p id="tipo"></p></div>
+      </div>
+      <h3>O que fazer</h3>
+      <div class="dica" id="orientacao"></div>
+      <h3>Trechos que chamaram atenção</h3>
+      <div class="msg" id="destaque"></div>
+      <h3>Por quê</h3>
+      <ul class="motivos" id="motivos"></ul>
+      <div class="barras" id="barras"></div>
+    </div>
+  </div>
+
+  <section class="sobre">
+    <h3>Como funciona</h3>
+    <p>Três peças, todas explicáveis e sem nenhuma API paga:</p>
+    <p><strong>Regras</strong> com os sinais clássicos de golpe (pedir código, "conta segura", número novo, taxa para liberar dinheiro…), baseadas nos alertas públicos da Febraban e do Banco Central. <strong>Análise de links</strong> que pega encurtadores, domínios que imitam bancos (<code>nubamk.com.br</code>) e terminações suspeitas. E um <strong>modelo de linguagem leve</strong> (TF-IDF + regressão logística) que pega o "jeitão" de golpe mesmo sem palavra-chave.</p>
+    <h3>Resultado medido</h3>
+    <p>Em 60 mensagens escritas <em>antes</em> de qualquer ajuste e nunca usadas para ajustar nada (conjunto cego):</p>
+    <table id="tabela"><tr><th>Abordagem</th><th>Pega golpes</th><th>Precisão</th><th>Falso alarme</th></tr></table>
+    <p>Limites: os dados de treino são sintéticos (não existe base pública rotulada de golpes em português), e golpista muda o texto o tempo todo. Use como segunda opinião, não como garantia.</p>
+  </section>
+
+  <footer>
+    Código aberto (MIT) por <a href="https://www.linkedin.com/in/arthurpenedo">Arthur Penedo</a> ·
+    <a href="https://github.com/arthurpenedo/antigolpe-br">github.com/arthurpenedo/antigolpe-br</a>
+  </footer>
+</main>
+
+<script src="antigolpe.js"></script>
+<script>
+(async function () {
+  const EXEMPLOS = [
+    ["Falso parente", "Oi mãe, troquei de número, salva esse aqui. Tô precisando pagar um boleto urgente e meu app não abre, consegue fazer um pix de 850? A chave é de um amigo"],
+    ["Falsa central", "Aqui é da central de segurança do seu banco. Identificamos uma compra suspeita de R$ 2.390. Para cancelar, me informe o código que chegou por SMS."],
+    ["Taxa dos Correios", "Correios: sua encomenda está retida na fiscalização. Pague a taxa de importação de R$ 39,90 em correios-rastreio.xyz"],
+    ["Vaga falsa", "Vaga home office! Ganhe de R$ 200 a R$ 800 por dia curtindo vídeos no YouTube. Para sacar é só fazer um depósito de liberação."],
+    ["Mensagem real do banco", "Nubank: seu código de verificação é 482913. Não compartilhe com ninguém. O Nubank nunca pede esse código por telefone."],
+    ["Família de verdade", "Pai, me manda 40 no pix pra gasolina? Depois te pago"],
+  ];
+  const $ = (id) => document.getElementById(id);
+  const [modelo, regras, metricas] = await Promise.all(
+    ["modelo.json", "regras.json", "metricas.json"].map((f) => fetch(f).then((r) => r.json()).catch(() => null)));
+  const det = Antigolpe.criar(modelo, regras);
+
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function destacar(texto, sinais) {
+    const trechos = sinais.slice().sort((a, b) => a.inicio - b.inicio);
+    let out = "", pos = 0;
+    for (const s of trechos) {
+      if (s.inicio < pos) continue;
+      out += esc(texto.slice(pos, s.inicio));
+      out += `<mark class="${s.protecao ? "bom" : ""}" title="${esc(s.explicacao)}">${esc(texto.slice(s.inicio, s.fim))}</mark>`;
+      pos = s.fim;
+    }
+    return out + esc(texto.slice(pos));
+  }
+
+  function analisar() {
+    const texto = $("texto").value.trim();
+    if (!texto) return;
+    const r = det.analisar(texto);
+    const nota = Math.round(r.risco * 100);
+    const classe = r.veredito === "golpe provável" ? "golpe" : r.veredito === "suspeito" ? "suspeito" : "seguro";
+    const cor = getComputedStyle(document.documentElement).getPropertyValue(classe === "golpe" ? "--danger" : classe === "suspeito" ? "--warn" : "--ok");
+    $("veredito").className = "veredito " + classe;
+    $("medidor").style.background = `conic-gradient(${cor} ${nota * 3.6}deg, var(--line) 0)`;
+    $("nota").textContent = nota;
+    $("titulo").textContent = { golpe: "Golpe provável", suspeito: "Suspeito", seguro: "Sem sinais fortes de golpe" }[classe];
+    $("tipo").textContent = r.tipo_nome ? "Tipo: " + r.tipo_nome : "Risco " + nota + " de 100";
+    $("orientacao").textContent = r.orientacao;
+    $("destaque").innerHTML = destacar(texto, r.sinais);
+    const itens = [
+      ...r.sinais.map((s) => `<li><span class="ponto ${s.protecao ? "bom" : ""}"></span><span>${s.protecao ? "Ponto a favor: " : ""}${esc(s.explicacao)}</span></li>`),
+      ...r.links.map((a) => `<li><span class="ponto link"></span><span><code>${esc(a.link)}</code>: ${esc(a.motivo)}</span></li>`),
+    ];
+    if (!r.sinais.length && !r.links.length) itens.push(`<li><span class="ponto ${classe === "seguro" ? "bom" : ""}"></span><span>Nenhuma regra disparou; a nota veio do modelo, que compara o jeito de escrever com milhares de exemplos.</span></li>`);
+    $("motivos").innerHTML = itens.join("");
+    $("barras").textContent = `Modelo: ${Math.round(r.p_modelo * 100)}% · Regras e links: ${Math.round(r.p_regras * 100)}% · Nota final = média das duas`;
+    $("resultado").style.display = "block";
+  }
+
+  for (const [nome, texto] of EXEMPLOS) {
+    const b = document.createElement("button");
+    b.textContent = nome;
+    b.onclick = () => { $("texto").value = texto; analisar(); };
+    $("exemplos").appendChild(b);
+  }
+  $("analisar").onclick = analisar;
+  $("limpar").onclick = () => { $("texto").value = ""; $("resultado").style.display = "none"; $("texto").focus(); };
+  $("texto").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) analisar(); });
+
+  if (metricas && metricas.cego) {
+    const pct = (v) => Math.round(v * 100) + "%";
+    const linhas = [["Só regras", metricas.cego.so_regras], ["Só modelo", metricas.cego.so_modelo],
+      ["Regras + modelo (alerta)", metricas.cego.combinado_alerta], ["Regras + modelo (\"golpe provável\")", metricas.cego.combinado_golpe_provavel]];
+    $("tabela").innerHTML += linhas.map(([n, m]) => `<tr><td>${n}</td><td>${pct(m.recall)}</td><td>${pct(m.precisao)}</td><td>${pct(m.falso_alarme)}</td></tr>`).join("");
+  }
+})();
+</script>
+</body>
+</html>
