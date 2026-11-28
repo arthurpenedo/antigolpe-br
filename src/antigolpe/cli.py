@@ -49,7 +49,9 @@ def _treinar() -> None:
 def principal(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    argv = list(sys.argv[1:] if argv is None else argv)
+    if hasattr(sys.stdin, "reconfigure"):  # mensagem colada de um app em Latin-1/cp1252 não pode derrubar com traceback
+        sys.stdin.reconfigure(encoding="utf-8", errors="replace")
+    argv =list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "treinar":
         _treinar()
         return 0
