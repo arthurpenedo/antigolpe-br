@@ -66,13 +66,13 @@ def comparar(linhas: list[dict], modelo: dict) -> tuple[dict, list[dict]]:
         "combinado_golpe_provavel": [int(r.risco >= LIMIAR_GOLPE) for r in res],
     }
     saida = {nome: metricas(rot, pred) for nome, pred in abordagens.items()}
-    golpes_alerta = [(x, r) for x, r in zip(linhas, res) if x["golpe"] and r.risco >= LIMIAR_SUSPEITO]
+    golpes_alerta = [(x, r) for x, r in zip(linhas, res, strict=True) if x["golpe"] and r.risco >= LIMIAR_SUSPEITO]
     if golpes_alerta and all("tipo" in x for x, _ in golpes_alerta):
         certos = sum(1 for x, r in golpes_alerta if r.tipo == x["tipo"])
         saida["tipo_correto"] = round(certos / len(golpes_alerta), 3)
     erros = [{"texto": x["texto"], "esperado": "golpe" if x["golpe"] else "legítima",
               "risco": round(r.risco, 3), "veredito": r.veredito}
-             for x, r, p in zip(linhas, res, abordagens["combinado_alerta"]) if p != x["golpe"]]
+             for x, r, p in zip(linhas, res, abordagens["combinado_alerta"], strict=True) if p != x["golpe"]]
     return saida, erros
 
 
