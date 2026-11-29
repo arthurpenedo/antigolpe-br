@@ -33,7 +33,7 @@ def test_aviso_legitimo_e_protecao():
 
 def test_trecho_vem_do_texto_original():
     texto = "URGENTE: sua conta será BLOQUEADA"
-    s = [x for x in encontrar(minusculo_sem_acento(texto), texto) if x.regra.id == "ameaca_bloqueio"][0]
+    s = next(x for x in encontrar(minusculo_sem_acento(texto), texto) if x.regra.id == "ameaca_bloqueio")
     assert s.trecho == "será BLOQUEADA"
 
 
