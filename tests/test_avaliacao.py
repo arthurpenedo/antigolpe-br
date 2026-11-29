@@ -48,3 +48,21 @@ def test_comparar_devolve_quatro_abordagens_e_lista_erros():
     assert {"so_regras", "so_modelo", "combinado_alerta", "combinado_golpe_provavel"} <= set(saida)
     assert saida["combinado_alerta"]["n"] == 2
     assert any(e["texto"].startswith("Oi, vamos") and e["esperado"] == "golpe" for e in erros)
+
+
+def test_comparar_so_calcula_tipo_correto_quando_todos_os_golpes_tem_tipo():
+    golpe = "Faça um pix urgente agora ou sua conta será bloqueada, clique em http://banco-seguro.xyz/x"
+    sem_tipo, _ = comparar([{"texto": golpe, "golpe": 1}], None)
+    assert "tipo_correto" not in sem_tipo
+    com_tipo, _ = comparar([{"texto": golpe, "golpe": 1, "tipo": "tipo-inexistente"}], None)
+    assert com_tipo["tipo_correto"] == 0.0
+
+
+def test_avaliar_gera_relatorio_completo_e_grava_json(tmp_path):
+    from antigolpe.avaliacao import avaliar
+
+    destino = tmp_path / "metricas.json"
+    rel, modelo = avaliar(destino)
+    assert {"sintetico", "grupos_nao_vistos", "manual", "cego", "ms_por_mensagem"} <= set(rel)
+    assert rel["termos_no_modelo"] == len(modelo["vocab"]) > 0
+    assert json.loads(destino.read_text(encoding="utf-8")) == rel
