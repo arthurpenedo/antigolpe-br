@@ -27,7 +27,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 
 def ler_jsonl(caminho: str | Path) -> list[dict]:
     itens = []
-    with open(caminho, encoding="utf-8") as f:
+    with Path(caminho).open(encoding="utf-8") as f:
         for n, linha in enumerate(f, 1):
             if not linha.strip():
                 continue
