@@ -31,10 +31,15 @@ def ler_jsonl(caminho: str | Path) -> list[dict]:
 
 
 def metricas(rotulos: list[int], preditos: list[int]) -> dict:
-    vp = sum(1 for r, p in zip(rotulos, preditos) if r and p)
-    fp = sum(1 for r, p in zip(rotulos, preditos) if not r and p)
-    fn = sum(1 for r, p in zip(rotulos, preditos) if r and not p)
-    vn = sum(1 for r, p in zip(rotulos, preditos) if not r and not p)
+    if len(rotulos) != len(preditos):  # zip cortaria em silêncio e as métricas sairiam erradas
+        raise ValueError(f"rótulos ({len(rotulos)}) e predições ({len(preditos)}) têm tamanhos diferentes")
+    if not rotulos:
+        raise ValueError("sem exemplos para avaliar")
+    pares = list(zip(rotulos, preditos, strict=True))
+    vp = sum(1 for r, p in pares if r and p)
+    fp = sum(1 for r, p in pares if not r and p)
+    fn = sum(1 for r, p in pares if r and not p)
+    vn = sum(1 for r, p in pares if not r and not p)
     precisao = vp / (vp + fp) if vp + fp else 0.0
     recall = vp / (vp + fn) if vp + fn else 0.0
     f1 = 2 * precisao * recall / (precisao + recall) if precisao + recall else 0.0

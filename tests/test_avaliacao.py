@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from antigolpe.avaliacao import comparar, ler_jsonl, metricas, separar_por_grupo
 from antigolpe.dados import gerar
 
@@ -15,6 +17,13 @@ def test_metricas_sem_nenhum_positivo_nao_divide_por_zero():
     m = metricas([0, 0], [0, 0])
     assert m["precisao"] == 0.0 and m["recall"] == 0.0 and m["f1"] == 0.0
     assert m["falso_alarme"] == 0.0 and m["acuracia"] == 1.0
+
+
+def test_metricas_recusa_tamanhos_diferentes_e_lista_vazia():
+    with pytest.raises(ValueError, match="tamanhos diferentes"):
+        metricas([1, 0, 1], [1, 0])
+    with pytest.raises(ValueError, match="sem exemplos"):
+        metricas([], [])
 
 
 def test_separar_por_grupo_nunca_mistura_grupos():
