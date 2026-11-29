@@ -47,6 +47,13 @@ def test_ler_jsonl_ignora_linhas_em_branco(tmp_path):
     assert ler_jsonl(arq) == [{"a": 1}, {"a": 2}]
 
 
+def test_ler_jsonl_com_linha_quebrada_diz_arquivo_e_linha(tmp_path):
+    arq = tmp_path / "ruim.jsonl"
+    arq.write_text('{"a": 1}\n\nnão é json\n', encoding="utf-8")
+    with pytest.raises(ValueError, match=r"ruim\.jsonl linha 3"):
+        ler_jsonl(arq)
+
+
 def test_comparar_devolve_quatro_abordagens_e_lista_erros():
     linhas = [
         {"texto": "Faça um pix urgente agora ou sua conta será bloqueada, clique em http://banco-seguro.xyz/x",

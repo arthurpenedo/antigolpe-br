@@ -26,8 +26,16 @@ RAIZ = Path(__file__).resolve().parents[2]
 
 
 def ler_jsonl(caminho: str | Path) -> list[dict]:
+    itens = []
     with open(caminho, encoding="utf-8") as f:
-        return [json.loads(linha) for linha in f if linha.strip()]
+        for n, linha in enumerate(f, 1):
+            if not linha.strip():
+                continue
+            try:
+                itens.append(json.loads(linha))
+            except json.JSONDecodeError as e:  # diz o arquivo e a linha em vez de um erro solto
+                raise ValueError(f"{Path(caminho).name} linha {n}: JSON inválido ({e.msg})") from e
+    return itens
 
 
 def metricas(rotulos: list[int], preditos: list[int]) -> dict:
