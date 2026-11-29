@@ -55,11 +55,12 @@ def probs_tipo(texto: str, modelo: dict | None = None) -> dict[str, float]:
     if "tipos" not in m:
         return {}
     v = vetor(texto, m)
-    zs = [b + sum(linha[i] * x for i, x in v.items()) for linha, b in zip(m["tipos_coef"], m["tipos_intercept"])]
+    pares = zip(m["tipos_coef"], m["tipos_intercept"], strict=True)
+    zs = [b + sum(linha[i] * x for i, x in v.items()) for linha, b in pares]
     topo = max(zs)
     ex = [math.exp(z - topo) for z in zs]
     total = sum(ex)
-    return {t: e / total for t, e in zip(m["tipos"], ex)}
+    return {t: e / total for t, e in zip(m["tipos"], ex, strict=True)}
 
 
 def prob_regras(sinais: list[Sinal], achados: list[_links.Achado]) -> float:
