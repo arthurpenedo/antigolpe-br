@@ -10,6 +10,7 @@ import json
 import math
 from dataclasses import dataclass, field
 from functools import lru_cache
+from itertools import pairwise
 from pathlib import Path
 
 from . import links as _links
@@ -28,7 +29,7 @@ def carregar_modelo(caminho: str | None = None) -> dict:
 
 
 def ngramas(toks: list[str]) -> list[str]:
-    return toks + [f"{a} {b}" for a, b in zip(toks, toks[1:])]
+    return toks + [f"{a} {b}" for a, b in pairwise(toks)]
 
 
 def vetor(texto: str, m: dict) -> dict[int, float]:
