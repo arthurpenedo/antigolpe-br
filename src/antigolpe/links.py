@@ -81,7 +81,8 @@ def analisar_link(link: str) -> list[Achado]:
         return achados
     if dom in ENCURTADORES:
         achados.append(Achado(link, "link encurtado esconde o destino real", 0.35))
-    if re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){3}", dom):
+    # IP comum (1.2.3.4) ou disfarçado como número inteiro (3232235521) ou hexadecimal (0xc0a80001)
+    if re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){3}|\d{8,10}|0x[0-9a-f]{6,8}", dom):
         achados.append(Achado(link, "link aponta para um número IP, não para um site", 0.5))
     if dom.startswith("xn--") or ".xn--" in dom:
         achados.append(Achado(link, "domínio com caracteres disfarçados (punycode)", 0.5))

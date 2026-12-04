@@ -25,6 +25,12 @@ def test_encurtador_ip_e_tld():
     assert any(".xyz" in a.motivo for a in analisar_link("correios-rastreio.xyz"))
 
 
+def test_ip_disfarcado_em_inteiro_ou_hexadecimal_tambem_e_ip():
+    for link in ("http://3232235521/pix", "http://0xc0a80001/pix"):
+        assert any("número IP" in a.motivo for a in analisar_link(link)), link
+    assert not any("número IP" in a.motivo for a in analisar_link("http://exemplo123.com/x"))
+
+
 def test_nomes_comuns_nao_viram_imitacao():
     assert not any("imitação" in a.motivo or "oficial" in a.motivo for a in analisar_link("internet.com.br"))
     assert not any("imitação" in a.motivo for a in analisar_link("minha-shop.com.br"))

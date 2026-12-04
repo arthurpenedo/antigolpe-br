@@ -78,7 +78,7 @@
     if (!dom) return achados;
     if (Object.values(OFICIAIS).some((o) => oficial(dom, o))) return achados;
     if (ENCURTADORES.has(dom)) achados.push({ link, motivo: "link encurtado esconde o destino real", peso: 0.35 });
-    if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(dom)) achados.push({ link, motivo: "link aponta para um número IP, não para um site", peso: 0.5 });
+    if (/^(?:\d{1,3}(?:\.\d{1,3}){3}|\d{8,10}|0x[0-9a-f]{6,8})$/.test(dom)) achados.push({ link, motivo: "link aponta para um número IP, não para um site", peso: 0.5 });
     if (dom.startsWith("xn--") || dom.includes(".xn--")) achados.push({ link, motivo: "domínio com caracteres disfarçados (punycode)", peso: 0.5 });
     const tld = dom.split(".").pop();
     if (TLDS.has(tld)) achados.push({ link, motivo: `terminação .${tld}, comum em sites de golpe`, peso: 0.3 });
