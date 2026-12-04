@@ -33,7 +33,7 @@ OFICIAIS = {
 }
 ENCURTADORES = {
     "bit.ly", "tinyurl.com", "cutt.ly", "is.gd", "encurtador.com.br", "t.ly", "rb.gy", "shorturl.at",
-    "abre.ai", "tiny.cc", "ow.ly", "s.id", "v.gd", "bit.do",
+    "abre.ai", "tiny.cc", "ow.ly", "s.id", "v.gd", "bit.do", "t.co",
 }
 # Marcas checadas por imitação (nomes curtos ou comuns como "inter" e "gov" ficam de fora).
 MARCAS = {m: o for m, o in OFICIAIS.items() if m not in {"bb", "inter", "gov", "receita"}}

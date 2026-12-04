@@ -17,7 +17,7 @@
   };
   const FORA_DAS_MARCAS = new Set(["bb", "inter", "gov", "receita"]);
   const ENCURTADORES = new Set(["bit.ly", "tinyurl.com", "cutt.ly", "is.gd", "encurtador.com.br", "t.ly", "rb.gy",
-    "shorturl.at", "abre.ai", "tiny.cc", "ow.ly", "s.id", "v.gd", "bit.do"]);
+    "shorturl.at", "abre.ai", "tiny.cc", "ow.ly", "s.id", "v.gd", "bit.do", "t.co"]);
   const TLDS = new Set(["xyz", "top", "click", "online", "site", "info", "shop", "live", "vip", "cc", "link"]);
 
   function base(ch) {

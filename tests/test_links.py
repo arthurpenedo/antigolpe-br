@@ -21,6 +21,7 @@ def test_imitacao_de_banco():
 
 def test_encurtador_ip_e_tld():
     assert analisar_link("bit.ly/abc")[0].motivo.startswith("link encurtado")
+    assert analisar_link("t.co/xyz")[0].motivo.startswith("link encurtado")
     assert any("número IP" in a.motivo for a in analisar_link("187.45.12.9/login"))
     assert any(".xyz" in a.motivo for a in analisar_link("correios-rastreio.xyz"))
 
