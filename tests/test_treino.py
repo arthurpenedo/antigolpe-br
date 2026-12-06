@@ -21,6 +21,7 @@ def test_salvar_grava_o_mesmo_json_em_varios_caminhos(tmp_path):
     assert " " not in a.read_text(encoding="utf-8").replace("almoço", "")  # separadores compactos
 
 
+@pytest.mark.slow
 def test_treinar_gera_vocabulario_e_pesos_alinhados():
     pytest.importorskip("sklearn")
     from antigolpe.treino import treinar
