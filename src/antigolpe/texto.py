@@ -29,6 +29,8 @@ def _base(ch: str) -> str:
 
 def minusculo_sem_acento(texto: str) -> str:
     """Minúsculo e sem acento, com o mesmo comprimento do texto original."""
+    if not isinstance(texto, str):
+        raise TypeError(f"texto deve ser texto (str), veio {type(texto).__name__}")
     return "".join(_base(c) for c in texto)
 
 
