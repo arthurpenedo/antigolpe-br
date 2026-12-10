@@ -74,6 +74,7 @@ def test_comparar_so_calcula_tipo_correto_quando_todos_os_golpes_tem_tipo():
     assert com_tipo["tipo_correto"] == 0.0
 
 
+@pytest.mark.slow  # treina o modelo com scikit-learn (11 s); pule com -m "not slow"
 def test_avaliar_gera_relatorio_completo_e_grava_json(tmp_path):
     from antigolpe.avaliacao import avaliar
 
