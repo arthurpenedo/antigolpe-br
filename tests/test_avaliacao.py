@@ -83,3 +83,9 @@ def test_avaliar_gera_relatorio_completo_e_grava_json(tmp_path):
     assert {"sintetico", "grupos_nao_vistos", "manual", "cego", "ms_por_mensagem"} <= set(rel)
     assert rel["termos_no_modelo"] == len(modelo["vocab"]) > 0
     assert json.loads(destino.read_text(encoding="utf-8")) == rel
+
+
+def test_ler_jsonl_com_bom_le_a_primeira_linha(tmp_path):
+    arquivo = tmp_path / "manual.jsonl"
+    arquivo.write_text('{"texto": "oi", "golpe": 0}\n{"texto": "pix", "golpe": 1}\n', encoding="utf-8-sig")
+    assert [i["texto"] for i in ler_jsonl(arquivo)] == ["oi", "pix"]
