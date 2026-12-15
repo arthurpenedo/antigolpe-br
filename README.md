@@ -93,7 +93,7 @@ echo "texto" | antigolpe                 # via stdin
 
 pip install -e ".[dev]"                  # treino, testes e API
 antigolpe treinar                        # gera dados, treina, avalia e exporta para a demo
-pytest -q                                # 20 testes, inclui paridade Python x JavaScript (precisa de Node)
+pytest -q                                # 52 testes, inclui paridade Python x JavaScript (precisa de Node)
 uvicorn api:app                          # API: POST /analisar {"texto": "..."}
 ```
 
