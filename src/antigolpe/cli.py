@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import __version__
 from .detector import CAMINHO_MODELO, analisar
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -62,6 +63,7 @@ def principal(argv: list[str] | None = None) -> int:
         print(json.dumps(rel, ensure_ascii=False, indent=2))
         return 0
     p = argparse.ArgumentParser(prog="antigolpe", description="Diz se uma mensagem parece golpe e por quê.")
+    p.add_argument("--version", action="version", version=f"antigolpe {__version__}")
     p.add_argument("mensagem", nargs="?", help="texto da mensagem (ou use stdin)")
     p.add_argument("--json", action="store_true", help="saída em JSON")
     a = p.parse_args(argv)
