@@ -36,14 +36,14 @@ pessoa entende e um modelo leve que roda até no celular, sem mandar a mensagem 
 ## Como funciona
 
 ```
-mensagem ──► normalização (minúsculo, sem acento, mesmo comprimento) ──┬─► 24 regras explicáveis ─┐
+mensagem ──► normalização (minúsculo, sem acento, mesmo comprimento) ──┬─► 25 regras explicáveis ─┐
                                                                        ├─► análise de links ──────┼─► nota de risco 0-100
                                                                        └─► modelo TF-IDF + LR ────┘   + tipo + trechos + orientação
 ```
 
 | Peça | O que faz | Por que |
 |---|---|---|
-| **Regras** (`regras.py`) | 24 sinais (pede código, "conta segura", número novo, taxa para liberar dinheiro, app remoto…) + 2 sinais de proteção ("não compartilhe seu código") | Explicáveis e precisas: mostram o trecho exato |
+| **Regras** (`regras.py`) | 25 sinais (INSS/consignado com taxa, pede código, "conta segura", número novo, taxa para liberar dinheiro, app remoto…) + 2 sinais de proteção ("não compartilhe seu código") | Explicáveis e precisas: mostram o trecho exato |
 | **Links** (`links.py`) | Encurtadores, IP no lugar de site, punycode, terminações arriscadas, domínios que imitam banco (distância de edição: `nubamk` ≈ `nubank`) | Phishing é metade dos golpes; nada é acessado na internet |
 | **Modelo** (`treino.py`) | TF-IDF de palavras e pares + regressão logística (golpe x legítima) e um segundo classificador para o **tipo** | Pega o "jeitão" de golpe mesmo sem palavra-chave |
 
@@ -93,7 +93,7 @@ echo "texto" | antigolpe                 # via stdin
 
 pip install -e ".[dev]"                  # treino, testes e API
 antigolpe treinar                        # gera dados, treina, avalia e exporta para a demo
-pytest -q                                # 53 testes, inclui paridade Python x JavaScript (precisa de Node)
+pytest -q                                # 54 testes, inclui paridade Python x JavaScript (precisa de Node)
 uvicorn api:app                          # API: POST /analisar {"texto": "..."}
 ```
 
@@ -112,7 +112,7 @@ r.para_dict()["sinais"]                 # trechos e explicações
 ```
 src/antigolpe/
   texto.py      normalização compartilhada (preserva posições para destacar trechos)
-  regras.py     24 sinais de golpe + 2 de proteção, com tipo, peso e explicação
+  regras.py     25 sinais de golpe + 2 de proteção, com tipo, peso e explicação
   links.py      análise offline de links
   detector.py   junta tudo; roda sem scikit-learn
   dados.py      gerador de mensagens sintéticas rotuladas

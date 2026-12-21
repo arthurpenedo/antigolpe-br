@@ -16,6 +16,13 @@ def test_tokens():
     assert tokens("Pague R$ 39,90 em bit.ly/x") == ["pague", "reais", "num", "num", "em", "linkurl"]
 
 
+def test_golpe_de_inss_e_consignado_pede_taxa():
+    assert "beneficio_pagar_taxa" in ids("Seu empréstimo consignado foi aprovado. Deposite R$ 200 de seguro.")
+    assert "beneficio_pagar_taxa" in ids("Valor de INSS a receber. Pague a taxa de R$ 150 para liberar o saque.")
+    assert "beneficio_pagar_taxa" not in ids("Seu benefício do INSS foi depositado hoje.")
+    assert "beneficio_pagar_taxa" not in ids("Consignado com taxa de juros a partir de 1,5% ao mês.")
+
+
 def test_sinais_classicos():
     assert "pede_codigo" in ids("Me informe o código que chegou por SMS")
     assert "conta_segura" in ids("Vamos transferir seu saldo para uma conta segura")
