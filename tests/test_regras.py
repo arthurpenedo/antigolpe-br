@@ -16,6 +16,13 @@ def test_tokens():
     assert tokens("Pague R$ 39,90 em bit.ly/x") == ["pague", "reais", "num", "num", "em", "linkurl"]
 
 
+def test_inss_com_taxa_de_liberacao_e_falso_pagamento_e_nao_premio():
+    from antigolpe import analisar
+
+    assert analisar("Beneficio do INSS liberado. Pague a taxa de liberacao de R$ 80").tipo == "falso_pagamento"
+    assert analisar("Seu consignado foi liberado, taxa de liberacao de R$ 50").tipo == "falso_pagamento"
+
+
 def test_golpe_de_inss_e_consignado_pede_taxa():
     assert "beneficio_pagar_taxa" in ids("Seu empréstimo consignado foi aprovado. Deposite R$ 200 de seguro.")
     assert "beneficio_pagar_taxa" in ids("Valor de INSS a receber. Pague a taxa de R$ 150 para liberar o saque.")

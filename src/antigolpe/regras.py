@@ -126,7 +126,7 @@ REGRAS: list[Regra] = [
           r"uber)[a-z ]{0,20}(busca|buscar|retira|retirar|passa)", 0.5, "falso_pagamento",
           "mostra 'comprovante' e já quer retirar o produto"),
     Regra("beneficio_pagar_taxa", r"\b(inss|consignado|aposentad[a-z]*|pensionista|beneficio)\b[^!?\n]{0,80}"
-          r"\b(pague|pagar|deposite|depositar|deposito|seguro|tarifa|taxa(?! de juros))\b", 0.6, "falso_pagamento",
+          r"\b(pague|pagar|deposite|depositar|deposito|seguro|tarifa|taxa(?! de juros))\b", 0.85, "falso_pagamento",
           "fala de INSS ou consignado e pede taxa, seguro ou depósito"),
     Regra("pagar_antes_liberar", r"(para|pra) (liberar|receber|depositar|o deposito)[a-z0-9 ,.]{0,40}"
           r"(pagar|pague|pagamento de) (a |o |uma |um )?(tarifa|taxa|seguro|iof|frete|envio)", 0.6,
