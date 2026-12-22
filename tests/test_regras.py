@@ -26,6 +26,9 @@ def test_inss_com_taxa_de_liberacao_e_falso_pagamento_e_nao_premio():
 def test_golpe_de_inss_e_consignado_pede_taxa():
     assert "beneficio_pagar_taxa" in ids("Seu empréstimo consignado foi aprovado. Deposite R$ 200 de seguro.")
     assert "beneficio_pagar_taxa" in ids("Valor de INSS a receber. Pague a taxa de R$ 150 para liberar o saque.")
+    assert "beneficio_pagar_taxa" in ids("Valor de INSS a receber! Pague a taxa de R$ 150 para liberar.")
+    assert "beneficio_pagar_taxa" not in ids("Seu benefício do INSS foi depositado hoje!")
+    assert "beneficio_pagar_taxa" not in ids("Você é do INSS? Pague a conta de luz hoje.")
     assert "beneficio_pagar_taxa" not in ids("Seu benefício do INSS foi depositado hoje.")
     assert "beneficio_pagar_taxa" not in ids("Consignado com taxa de juros a partir de 1,5% ao mês.")
 
