@@ -123,6 +123,9 @@ def _tipo(sinais: list[Sinal], achados: list[_links.Achado], p_tipos: dict[str, 
             soma[s.regra.tipo] = soma.get(s.regra.tipo, 0) + s.regra.peso
     if achados:
         soma["phishing"] = soma.get("phishing", 0) + max(a.peso for a in achados)
+    if any(s.regra.id == "beneficio_pagar_taxa" for s in sinais):
+        # INSS/consignado que pede taxa é falso pagamento, mesmo com "parabéns" ou "você ganhou" junto
+        return "falso_pagamento"
     return max(soma, key=lambda k: soma[k]) if soma else None
 
 

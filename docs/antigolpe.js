@@ -172,6 +172,8 @@
         if (links.length) soma.phishing = (soma.phishing || 0) + Math.max(...links.map((a) => a.peso));
         const chaves = Object.keys(soma);
         if (chaves.length) tipo = chaves.reduce((a, b) => (soma[b] > soma[a] ? b : a));
+        // INSS/consignado que pede taxa é falso pagamento, mesmo com "parabéns" ou "você ganhou" junto
+        if (sinais.some((s) => s.id === "beneficio_pagar_taxa")) tipo = "falso_pagamento";
       }
       let orientacao;
       if (tipo && regras.orientacoes[tipo]) orientacao = regras.orientacoes[tipo];
